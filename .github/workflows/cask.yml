@@ -1,0 +1,32 @@
+name: Cask
+
+# Fails when Casks/kapten.rb is behind kapten-io/cli's latest release, so a
+# maintainer runs scripts/update-cask and opens a pull request with the result.
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  current:
+    name: Cask is current
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check against the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ./scripts/update-cask
+          git diff --exit-code -- Casks/kapten.rb || {
+            echo "::error::Casks/kapten.rb is behind the latest kapten-io/cli release: run scripts/update-cask and open a pull request"
+            exit 1
+          }
