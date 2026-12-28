@@ -6,28 +6,28 @@ class Kapten < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/kapten-io/cli/releases/download/v0.7.0/kapten_0.7.0_darwin_arm64.tar.gz"
-      sha256 "713f3239707ca20a885de729ee45132f748c9906ac7d292bbf3ca4d09326918f"
+      url "https://github.com/kapten-io/cli/releases/download/v0.8.1/kapten_0.8.1_darwin_arm64.tar.gz"
+      sha256 "8611c380ce31d3512e87e850e6022e8916e9e80130fecf4bcb701563cddc2544"
     end
     on_intel do
-      url "https://github.com/kapten-io/cli/releases/download/v0.7.0/kapten_0.7.0_darwin_amd64.tar.gz"
-      sha256 "143eba00607bf8a754e57336b880e8026ca487bbcb86a3439eac33b9c0fab3cb"
+      url "https://github.com/kapten-io/cli/releases/download/v0.8.1/kapten_0.8.1_darwin_amd64.tar.gz"
+      sha256 "1ddce735117ed078a9452b865c26448fc983158ac9a4a9f484e90bd4c3f6efd3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/kapten-io/cli/releases/download/v0.7.0/kapten_0.7.0_linux_arm64.tar.gz"
-      sha256 "f4764e12ca5947e31db94ced1c4f2aa2e051385975e85e2cd787a1abea7eeb92"
+      url "https://github.com/kapten-io/cli/releases/download/v0.8.1/kapten_0.8.1_linux_arm64.tar.gz"
+      sha256 "0cf1d70b6a279171d5cffef8b5352ddc3eb25e3ee3bf3931108b39d764b353aa"
     end
     on_intel do
-      url "https://github.com/kapten-io/cli/releases/download/v0.7.0/kapten_0.7.0_linux_amd64.tar.gz"
-      sha256 "ec632781069aed5f5870ca5bdd3d1453c370f786c94b2cff24b5c65456955275"
+      url "https://github.com/kapten-io/cli/releases/download/v0.8.1/kapten_0.8.1_linux_amd64.tar.gz"
+      sha256 "25e4f7dec8e652a21a22047f08ff9b49dd119797709ec528c394d371b30f7e31"
     end
   end
 
   def install
-    bin.install "kapten", "restish-mcp"
+    bin.install "kapten"
     generate_completions_from_executable(bin/"kapten", "completion")
   end
 
